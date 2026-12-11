@@ -1,0 +1,25 @@
+name: Build APK
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+      - name: Sabse naya zip kholo
+        run: unzip -o "$(ls famplayer-*.zip | sort -V | tail -1)"
+      - name: APK banao
+        run: gradle assembleDebug
+        working-directory: FamPlayer
+      - uses: actions/upload-artifact@v4
+        with:
+          name: famplayer-apk
+          path: FamPlayer/app/build/outputs/apk/debug/app-debug.apk
